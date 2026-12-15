@@ -15,7 +15,7 @@ def ingest_data(dataset_name):
         data = load_breast_cancer()
         X, y = pd.DataFrame(data.data, columns=data.feature_names), data.target
     else:
-        boston = fetch_openml(name="boston", version=1, as_frame=True, parser="auto")
+        boston = fetch_openml(name="boston", version=1, as_frame=True, parser="liac-arff")
         X = boston.data.astype(float)
         y = (boston.target.astype(float) > boston.target.astype(float).median()).astype(int)
     return train_test_split(X, y, test_size=0.2, random_state=42)
