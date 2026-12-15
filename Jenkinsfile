@@ -2,7 +2,9 @@
 pipeline {
     agent any
     environment {
-        PYTHONIOENCODING = 'utf-8' ALERT_EMAIL = 'your-email@example.com' }
+        PYTHONIOENCODING = 'utf-8'
+        ALERT_EMAIL = 'your-email@example.com'
+    }
     stages {
         stage('Setup Environment') {
             steps { bat 'python -m pip install -r requirements.txt' }
