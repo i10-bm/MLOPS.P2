@@ -1,10 +1,8 @@
 @Library('MLOPS.P2-shared-library') _
 pipeline {
-    environment {
-        PYTHONIOENCODING = 'utf-8'
-    }
     agent any
-    environment { ALERT_EMAIL = 'your-email@example.com' }
+    environment {
+        PYTHONIOENCODING = 'utf-8' ALERT_EMAIL = 'your-email@example.com' }
     stages {
         stage('Setup Environment') {
             steps { bat 'python -m pip install -r requirements.txt' }
