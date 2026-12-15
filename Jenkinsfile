@@ -1,4 +1,4 @@
-﻿@Library('MLOPS.P2-shared-library') _
+@Library('MLOPS.P2-shared-library') _
 pipeline {
     agent any
     environment { ALERT_EMAIL = 'your-email@example.com' }
