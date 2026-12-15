@@ -1,4 +1,4 @@
-﻿import sys, argparse, pandas as pd, numpy as np, mlflow, mlflow.sklearn
+import sys, argparse, pandas as pd, numpy as np, mlflow, mlflow.sklearn
 from mlflow.tracking import MlflowClient
 from sklearn.datasets import load_breast_cancer, fetch_openml
 from sklearn.model_selection import train_test_split
@@ -33,7 +33,7 @@ def run_dev():
                 acc = accuracy_score(y_test, model.predict(X_test))
                 mlflow.log_params({"dataset": dataset, "model_type": m_name})
                 mlflow.log_metric("accuracy", acc)
-                mlflow.sklearn.log_model(model, "model")
+                mlflow.sklearn.log_model(model, "model", skops_trusted_types=["sklearn.tree._tree.Tree"])
                 if acc > best_acc:
                     best_acc, best_run_id, best_model_name = acc, run.info.run_id, run_label
     print(f"Best Dev Model: {best_model_name} ({best_acc:.4f})")
